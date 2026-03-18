@@ -1,0 +1,49 @@
+create table pharmacist (
+    pharmacistid char (4) not null,
+    primary key (pharmacistid));
+
+
+create table BILL (
+    BILLID char(4) not null ,
+     primary key (BILID));
+
+
+create table Hospital(
+    HospitalID char (4) not null,
+     Hname varchar(20) not null,
+     ADDRESS VARCHAR (20) not null,
+     primary key (HospitalID));
+
+create table Drug(
+     Drugid char(4) not null,
+     primary key (Drugid));
+
+
+create table Doctor(
+     Doctorid char (4) not null,
+    doctorname varchar (20) not null,
+    primary key (Doctorid));
+
+
+
+create table Patient(
+     Patientid char (4) not null,
+     Name varchar (20) not null,
+     Age char(3) not null,
+     ADDRESS  varchar (20) not null,
+     contac varchar (20) not null,
+     primary key (Patientid));
+
+
+create table Prescription (
+     Prescriptionid char (4) not null,
+      Drugid char(4) not null,
+     Doctorid char (4) not null,
+      Patientid char (4) not null,
+     foreign key (Drugid) references drug (  Drugid),
+     foreign key (Doctorid) references doctor (  Doctorid),
+     foreign key ( Patientid) references  Patient (   Patientid),
+     primary key (Prescriptionid));
+
+
+
